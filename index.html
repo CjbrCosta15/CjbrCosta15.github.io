@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de Gabriel Costa: suporte de sistemas, investigação de incidentes, consultas SQL, APIs REST e desenvolvimento de aplicações desktop." />
+  <meta property="og:title" content="Gabriel Costa &mdash; Suporte de Sistemas, Dados &amp; Desenvolvimento" />
+  <meta property="og:description" content="Investigação de incidentes, sustentação de sistemas, SQL, APIs REST e ferramentas práticas como o Grace Browser." />
+  <meta property="og:type" content="website" />
   <title>Gabriel Costa &mdash; Suporte de Sistemas, Dados &amp; Desenvolvimento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,6 +54,13 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
     .container {
@@ -154,7 +165,7 @@
     .hero-subtitle {
       font-size: 1.08rem;
       color: var(--ink-secondary);
-      max-width: 560px;
+      max-width: 580px;
       margin-bottom: 30px;
     }
 
@@ -291,7 +302,7 @@
 
     .section-desc {
       color: var(--ink-secondary);
-      max-width: 620px;
+      max-width: 640px;
     }
 
     .story-grid {
@@ -347,8 +358,25 @@
 
     .exp-body p {
       color: var(--ink-secondary);
-      margin-bottom: 14px;
-      max-width: 720px;
+      margin-bottom: 12px;
+      max-width: 740px;
+    }
+
+    .impact-list {
+      list-style: none;
+      margin: 10px 0 14px;
+      display: grid;
+      gap: 6px;
+      color: var(--ink-primary);
+      font-size: 0.92rem;
+      max-width: 740px;
+    }
+
+    .impact-list li::before {
+      content: "\21B3 ";
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .tags {
@@ -392,6 +420,32 @@
       color: var(--ink-secondary);
       margin-bottom: 14px;
       max-width: 780px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .highlight-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    .highlight-box span {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
     }
 
     .project-links {
@@ -487,7 +541,8 @@
       .hero-grid,
       .section-head,
       .exp-item,
-      .story-grid {
+      .story-grid,
+      .highlights-grid {
         grid-template-columns: 1fr;
       }
 
@@ -519,9 +574,9 @@
             <div class="eyebrow">Suporte de Sistemas &middot; Dados &amp; SQL &middot; Desenvolvimento</div>
             <h1 class="hero-title">Do controle<br />ao <em>código.</em></h1>
             <p class="hero-subtitle">
-              Sou Gabriel Costa, profissional de TI focado em investigação de incidentes,
-              sustentação de sistemas, consultas em banco de dados e construção de ferramentas
-              práticas com atenção a detalhe e estabilidade operacional.
+              Sou Gabriel Costa, profissional de TI com foco em diagnóstico de causa raiz,
+              sustentação de sistemas em produção, consultas SQL e desenvolvimento de
+              ferramentas práticas voltadas à estabilidade e clareza de uso.
             </p>
             <div class="btn-row">
               <a href="#projetos" class="btn btn-primary" data-arrow-link>Ver projetos</a>
@@ -606,8 +661,8 @@
           <div>
             <h2 class="section-title">Investigar. Entender.<br />Resolver.</h2>
             <p class="section-desc">
-              Experiência em suporte, sustentação de sistemas e análise de dados em operações
-              que exigem agilidade, precisão e cumprimento de SLAs.
+              Atuação prática na resolução de falhas operacionais, integração de dados e
+              continuidade de sistemas críticos com foco em SLA e confiabilidade.
             </p>
           </div>
         </div>
@@ -619,14 +674,14 @@
           </div>
           <div class="exp-body">
             <p>
-              Atuação como ponto de contato para ocorrências críticas, gestão de chamados no Jira
-              e acompanhamento de SLAs. Sustentação dos ERPs GCAN e GCWeb e da plataforma NextHub.
+              Atuação como referência para incidentes críticos na sustentação dos ERPs GCAN e
+              GCWeb e da plataforma NextHub, apoiando fluxos de faturamento, logística e estoque.
             </p>
-            <p>
-              Investigação de incidentes, análise de payloads e logs de APIs REST, consultas SQL
-              para auditoria e correção de dados, gestão de acessos e monitoramento de rotinas de
-              faturamento, logística e estoque.
-            </p>
+            <ul class="impact-list">
+              <li>Diagnóstico de falhas de integração por meio da inspeção de payloads e logs de APIs REST.</li>
+              <li>Auditoria e saneamento de inconsistências de dados com consultas SQL em SQL Server e MySQL.</li>
+              <li>Gestão de chamados no Jira com acompanhamento de SLAs e controle de acessos via Active Directory.</li>
+            </ul>
             <div class="tags">
               <span class="tag">SQL Server</span>
               <span class="tag">MySQL</span>
@@ -644,13 +699,14 @@
           </div>
           <div class="exp-body">
             <p>
-              Suporte a PDVs e sistemas de retaguarda, configuração de bancos de dados e
-              atendimento remoto a usuários, com foco em rotinas fiscais e estabilidade operacional.
+              Sustentação de PDVs e sistemas de retaguarda voltada à estabilidade de rotinas
+              fiscais e operacionais em atendimento remoto.
             </p>
-            <p>
-              Instalação e configuração de aplicações, consultas e manutenção em banco de dados,
-              validação de notas fiscais e administração de ambientes virtualizados.
-            </p>
+            <ul class="impact-list">
+              <li>Manutenção e consultas em PostgreSQL 14 para apoiar diagnóstico e integridade de registros.</li>
+              <li>Validação de rotinas fiscais e notas fiscais para evitar travamentos no ponto de venda.</li>
+              <li>Instalação, configuração e apoio em ambientes virtualizados para rápida recuperação de serviço.</li>
+            </ul>
             <div class="tags">
               <span class="tag">PostgreSQL 14</span>
               <span class="tag">SQL</span>
@@ -670,8 +726,8 @@
           <div>
             <h2 class="section-title">Ferramentas construídas<br />na prática.</h2>
             <p class="section-desc">
-              Aplicações desenvolvidas para resolver necessidades reais de usabilidade,
-              organização e fluxo de trabalho.
+              Projetos autorais desenvolvidos para resolver problemas reais de usabilidade,
+              organização e conforto no fluxo de trabalho.
             </p>
           </div>
         </div>
@@ -680,11 +736,24 @@
           <div class="project-meta">Projeto em destaque &middot; Desktop open-source</div>
           <h3>Grace Browser &mdash; Conforto Sensorial &amp; Acessibilidade</h3>
           <p>
-            Navegador desktop em Electron voltado a conforto visual, previsibilidade e apoio à
-            função executiva. Conta com motor sensorial CSP-safe (Trava de Animações, Filtro
-            Papel Quente, Régua de Leitura, Tipografia Calma e Abas Silenciosas), Nova Aba
-            modular, personalização local e janela privada isolada em memória.
+            Navegador desktop em Electron projetado para reduzir sobrecarga visual e favorecer
+            previsibilidade e foco. Reúne controles sensoriais seguros (CSP-safe), Nova Aba
+            modular e isolamentos de navegação.
           </p>
+          <div class="highlights-grid">
+            <div class="highlight-box">
+              <strong>Motor Sensorial CSP-safe</strong>
+              <span>Trava de Animações, Filtro Papel Quente, Régua de Leitura, Tipografia Calma e Abas Silenciosas.</span>
+            </div>
+            <div class="highlight-box">
+              <strong>Arquitetura Electron + IPC</strong>
+              <span>Comunicação estruturada entre processos com personalização local e Nova Aba modular.</span>
+            </div>
+            <div class="highlight-box">
+              <strong>Privacidade &amp; Distribuição</strong>
+              <span>Janela privada isolada em memória e empacotamento para Windows (NSIS e Portable).</span>
+            </div>
+          </div>
           <div class="tags">
             <span class="tag">Electron</span>
             <span class="tag">Node.js</span>
@@ -694,7 +763,7 @@
             <span class="tag">Windows NSIS &amp; Portable</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/cjbrcosta15/grace-browser" target="_blank" rel="noopener noreferrer" data-arrow-link>Repositório no GitHub</a>
+            <a href="https://github.com/CjbrCosta15/grace-browser" target="_blank" rel="noopener noreferrer" data-arrow-link>Repositório no GitHub</a>
           </div>
         </article>
       </div>
@@ -729,7 +798,8 @@
             <div class="contact-email-row">
               <a class="email-link" href="mailto:gcosta766@gmail.com">gcosta766@gmail.com</a>
               <button type="button" class="btn btn-secondary" id="copy-email-btn">Copiar e-mail</button>
-              <a class="btn btn-secondary" href="https://github.com/cjbrcosta15" target="_blank" rel="noopener noreferrer" data-arrow-link>GitHub</a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/gabriel-costa-17bb7bb3/" target="_blank" rel="noopener noreferrer" data-arrow-link>LinkedIn</a>
+              <a class="btn btn-secondary" href="https://github.com/CjbrCosta15" target="_blank" rel="noopener noreferrer" data-arrow-link>GitHub</a>
               <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
             </div>
           </div>
