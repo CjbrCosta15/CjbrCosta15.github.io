@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -579,7 +579,7 @@
         <a href="#experiencia">Experiência</a>
         <a href="#projetos">Projetos</a>
         <a href="#games">Games</a>
-        <a href="#contato" class="nav-cta">Contato ↗</a>
+        <a href="#contato" class="nav-cta" data-arrow-link>Contato</a>
       </nav>
     </div>
   </header>
@@ -597,7 +597,7 @@
               práticas com atenção a detalhe e estabilidade operacional.
             </p>
             <div class="btn-row">
-              <a href="#projetos" class="btn btn-primary">Ver projetos ↗</a>
+              <a href="#projetos" class="btn btn-primary" data-arrow-link>Ver projetos</a>
               <a href="#experiencia" class="btn btn-secondary">Experiência profissional ↓</a>
             </div>
           </div>
@@ -767,7 +767,7 @@
             <span class="tag">Windows NSIS &amp; Portable</span>
           </div>
           <div class="project-links">
-            <a href="https://github.com/cjbrcosta15/grace-browser" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a>
+            <a href="https://github.com/cjbrcosta15/grace-browser" target="_blank" rel="noopener noreferrer" data-arrow-link>Repositório no GitHub</a>
           </div>
         </article>
       </div>
@@ -822,7 +822,7 @@
             <div class="contact-email-row">
               <a class="email-link" href="mailto:gcosta766@gmail.com">gcosta766@gmail.com</a>
               <button type="button" class="btn btn-secondary" id="copy-email-btn">Copiar e-mail</button>
-              <a class="btn btn-secondary" href="https://github.com/cjbrcosta15" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-secondary" href="https://github.com/cjbrcosta15" target="_blank" rel="noopener noreferrer" data-arrow-link>GitHub</a>
               <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
             </div>
           </div>
@@ -840,6 +840,13 @@
   </footer>
 
   <script>
+    const ARROW = "\u2197";
+    const CHECK = "\u2713";
+
+    document.querySelectorAll("[data-arrow-link]").forEach(el => {
+      el.textContent = `${el.textContent.trim()} ${ARROW}`;
+    });
+
     const GAMES = [
       { title: "Metal Gear Solid", saga: "Metal Gear", group: "metal-gear" },
       { title: "Metal Gear Solid 2", saga: "Metal Gear", group: "metal-gear" },
@@ -880,7 +887,7 @@
             <div class="game-saga">${game.saga}</div>
             <div class="game-title">${game.title}</div>
           </div>
-          <div class="game-status">✓ ZERADO</div>
+          <div class="game-status">${CHECK} ZERADO</div>
         </article>
       `).join("");
     }
