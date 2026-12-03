@@ -413,12 +413,23 @@
 
     .project-card h3 {
       font-size: 1.45rem;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .project-card p {
       color: var(--ink-secondary);
       margin-bottom: 14px;
+      max-width: 780px;
+    }
+
+    .origin-note {
+      border-left: 3px solid var(--accent);
+      background: var(--bg-cream);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: 16px;
+      color: var(--ink-primary);
+      font-size: 0.95rem;
       max-width: 780px;
     }
 
@@ -738,6 +749,13 @@
         <article class="project-card">
           <div class="project-meta">Projeto em destaque &middot; Desktop open-source</div>
           <h3>Grace Browser &mdash; Conforto Sensorial &amp; Acessibilidade</h3>
+          <div class="origin-note">
+            A criação do Grace Browser nasceu após eu passar por avaliação médica, receber o
+            diagnóstico de Transtorno do Espectro Autista (TEA) e amadurecer no processo de
+            autoconhecimento e aceitação. A partir daquele momento, ficou claro que não fazia
+            mais sentido tentar disfarçar o que me sobrecarregava &mdash; hoje compreendo minhas
+            limitações e escolho trabalhar e construir soluções dentro delas.
+          </div>
           <p>
             Navegador desktop em Electron projetado para reduzir sobrecarga visual e favorecer
             previsibilidade e foco. Reúne controles sensoriais seguros (CSP-safe), Nova Aba
