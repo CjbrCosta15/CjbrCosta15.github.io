@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gabriel Costa — Suporte de Sistemas, Dados & Desenvolvimento</title>
+  <title>Gabriel Costa &mdash; Suporte de Sistemas, Dados &amp; Desenvolvimento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -408,109 +408,37 @@
       text-decoration: underline;
     }
 
-    .games-wrapper {
+    .games-tab-banner {
       background: var(--bg-dark);
       color: var(--ink-on-dark);
       border-radius: var(--radius-lg);
-      padding: 56px 40px;
+      padding: 36px 40px;
       border: 1px solid var(--border-dark);
-    }
-
-    .games-wrapper .section-kicker {
-      color: #C4B5FD;
-    }
-
-    .games-wrapper .section-desc {
-      color: var(--ink-on-dark-muted);
-    }
-
-    .filter-row {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: transparent;
-      color: var(--ink-on-dark-muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .games-count {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--ink-on-dark-muted);
-      margin-bottom: 24px;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .game-card {
-      background: var(--bg-dark-card);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      min-height: 122px;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
-    .game-saga {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      color: var(--ink-on-dark-muted);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .game-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .game-status {
+    .games-tab-banner .kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
-      color: #A7F3D0;
+      letter-spacing: 0.1em;
+      color: #C4B5FD;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
-    .psp-note {
-      background: var(--bg-dark-card);
-      border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
+    .games-tab-banner h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
     }
 
-    .psp-note h3 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
-    }
-
-    .psp-note p {
+    .games-tab-banner p {
       color: var(--ink-on-dark-muted);
-      font-size: 0.92rem;
+      max-width: 600px;
+      font-size: 0.95rem;
     }
 
     .contact-box {
@@ -559,13 +487,12 @@
       .hero-grid,
       .section-head,
       .exp-item,
-      .story-grid,
-      .games-grid {
+      .story-grid {
         grid-template-columns: 1fr;
       }
 
-      .games-wrapper {
-        padding: 36px 20px;
+      .games-tab-banner {
+        padding: 28px 20px;
       }
     }
   </style>
@@ -573,12 +500,12 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="#">GABRIEL COSTA <span>/</span></a>
+      <a class="brand" href="index.html">GABRIEL COSTA <span>/</span></a>
       <nav aria-label="Navegação principal">
         <a href="#historia">Minha história</a>
         <a href="#experiencia">Experiência</a>
         <a href="#projetos">Projetos</a>
-        <a href="#games">Games</a>
+        <a href="games.html" data-arrow-link>Games</a>
         <a href="#contato" class="nav-cta" data-arrow-link>Contato</a>
       </nav>
     </div>
@@ -589,7 +516,7 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow">Suporte de Sistemas · Dados &amp; SQL · Desenvolvimento</div>
+            <div class="eyebrow">Suporte de Sistemas &middot; Dados &amp; SQL &middot; Desenvolvimento</div>
             <h1 class="hero-title">Do controle<br />ao <em>código.</em></h1>
             <p class="hero-subtitle">
               Sou Gabriel Costa, profissional de TI focado em investigação de incidentes,
@@ -598,7 +525,7 @@
             </p>
             <div class="btn-row">
               <a href="#projetos" class="btn btn-primary" data-arrow-link>Ver projetos</a>
-              <a href="#experiencia" class="btn btn-secondary">Experiência profissional ↓</a>
+              <a href="#experiencia" class="btn btn-secondary">Experiência profissional &darr;</a>
             </div>
           </div>
 
@@ -608,11 +535,11 @@
               <span>PORTFÓLIO TÉCNICO</span>
             </div>
             <div class="console-visual">
-              <div class="console-badge">&lt; / &gt; Sistemas · SQL · Electron</div>
+              <div class="console-badge">&lt; / &gt; Sistemas &middot; SQL &middot; Electron</div>
             </div>
             <div class="console-meta">
               <div><strong>FOCO:</strong> investigação, diagnóstico e estabilidade</div>
-              <div>Sistemas → Bancos de Dados → Aplicações</div>
+              <div>Sistemas &rarr; Bancos de Dados &rarr; Aplicações</div>
             </div>
           </aside>
         </div>
@@ -640,7 +567,7 @@
 
         <div class="story-grid">
           <article class="story-col">
-            <div class="story-phase">Fase 01 · PlayStation</div>
+            <div class="story-phase">Fase 01 &middot; PlayStation</div>
             <h3>Primeiros passos com lógica e ritmo</h3>
             <p>
               No início dos anos 2000, o PlayStation 1 apresentou títulos marcantes como
@@ -650,7 +577,7 @@
           </article>
 
           <article class="story-col">
-            <div class="story-phase">Fase 02 · O primeiro PC</div>
+            <div class="story-phase">Fase 02 &middot; O primeiro PC</div>
             <h3>Curiosidade por configuração e ajuste</h3>
             <p>
               Com o computador, vieram partidas de Warcraft e DotA, ajustes em arquivos de
@@ -660,7 +587,7 @@
           </article>
 
           <article class="story-col">
-            <div class="story-phase">Fase 03 · A formação</div>
+            <div class="story-phase">Fase 03 &middot; A formação</div>
             <h3>Transformando curiosidade em base técnica</h3>
             <p>
               A afinidade com tecnologia e resolução de problemas evoluiu para a formação em
@@ -687,7 +614,7 @@
 
         <div class="exp-item">
           <div>
-            <div class="exp-period">FEV 2025 – JUL 2026</div>
+            <div class="exp-period">FEV 2025 &ndash; JUL 2026</div>
             <div class="exp-role">Analista de Suporte<br />a Sistemas</div>
           </div>
           <div class="exp-body">
@@ -712,7 +639,7 @@
 
         <div class="exp-item">
           <div>
-            <div class="exp-period">MAI – DEZ 2024</div>
+            <div class="exp-period">MAI &ndash; DEZ 2024</div>
             <div class="exp-role">Analista de<br />Suporte ERP</div>
           </div>
           <div class="exp-body">
@@ -750,8 +677,8 @@
         </div>
 
         <article class="project-card">
-          <div class="project-meta">Projeto em destaque · Desktop open-source</div>
-          <h3>Grace Browser — Conforto Sensorial &amp; Acessibilidade</h3>
+          <div class="project-meta">Projeto em destaque &middot; Desktop open-source</div>
+          <h3>Grace Browser &mdash; Conforto Sensorial &amp; Acessibilidade</h3>
           <p>
             Navegador desktop em Electron voltado a conforto visual, previsibilidade e apoio à
             função executiva. Conta com motor sensorial CSP-safe (Trava de Animações, Filtro
@@ -773,38 +700,18 @@
       </div>
     </section>
 
-    <section id="games" class="band">
+    <section class="band" style="padding-top: 0;">
       <div class="container">
-        <div class="games-wrapper">
-          <div class="section-head" style="margin-bottom: 28px;">
-            <div class="section-kicker">04 / Games · Espaço pessoal</div>
-            <div>
-              <h2 class="section-title" style="color: var(--ink-on-dark);">Créditos finais.<br />Memórias que ficam.</h2>
-              <p class="section-desc">
-                Uma seção separada dedicada à minha história com videogames e aos jogos que já
-                zerei ao longo dos anos — sem misturar hobby com o restante do portfólio.
-              </p>
-            </div>
-          </div>
-
-          <div class="filter-row" role="tablist" aria-label="Filtrar jogos zerados">
-            <button type="button" class="filter-btn active" data-filter="all">Todos</button>
-            <button type="button" class="filter-btn" data-filter="metal-gear">Metal Gear</button>
-            <button type="button" class="filter-btn" data-filter="outras">Outras aventuras</button>
-          </div>
-
-          <div class="games-count" id="games-count">20 entradas na coleção de jogos zerados</div>
-
-          <div class="games-grid" id="games-grid"></div>
-
-          <div class="psp-note">
-            <div class="game-saga" style="color: #FBBF24;">Parte da minha história</div>
-            <h3>E o PSP? Ainda está por aqui.</h3>
+        <div class="games-tab-banner">
+          <div>
+            <div class="kicker">Aba / Página dedicada</div>
+            <h3>Catálogo de Games Zerados</h3>
             <p>
-              Portáteis, consoles e saves antigos fazem parte do repertório pessoal que ajudou a
-              construir minha paciência para resolver problemas passo a passo.
+              A lista completa com filtros por saga e notas sobre consoles e portáteis fica em
+              uma página separada, conectada diretamente a este portfólio.
             </p>
           </div>
+          <a href="games.html" class="btn btn-primary" data-arrow-link>Abrir página de Games</a>
         </div>
       </div>
     </section>
@@ -812,7 +719,7 @@
     <section id="contato" class="band">
       <div class="container">
         <div class="section-head" style="margin-bottom: 0;">
-          <div class="section-kicker">05 / Contato</div>
+          <div class="section-kicker">04 / Contato</div>
           <div class="contact-box">
             <h2 class="section-title">Vamos conversar sobre<br />oportunidades e projetos?</h2>
             <p class="section-desc">
@@ -833,74 +740,18 @@
 
   <footer>
     <div class="container footer-wrap">
-      <span>© 2026 Gabriel Costa</span>
+      <span>&copy; 2026 Gabriel Costa</span>
       <span>Sistemas, dados, desenvolvimento e histórias que ficam.</span>
-      <a href="#">Voltar ao início ↑</a>
+      <a href="#">Voltar ao início &uarr;</a>
     </div>
   </footer>
 
   <script>
     const ARROW = "\u2197";
-    const CHECK = "\u2713";
 
     document.querySelectorAll("[data-arrow-link]").forEach(el => {
       el.textContent = `${el.textContent.trim()} ${ARROW}`;
     });
-
-    const GAMES = [
-      { title: "Metal Gear Solid", saga: "Metal Gear", group: "metal-gear" },
-      { title: "Metal Gear Solid 2", saga: "Metal Gear", group: "metal-gear" },
-      { title: "Metal Gear Solid 3", saga: "Metal Gear", group: "metal-gear" },
-      { title: "Metal Gear Solid 4", saga: "Metal Gear", group: "metal-gear" },
-      { title: "Metal Gear Solid: Peace Walker", saga: "Metal Gear", group: "metal-gear" },
-      { title: "Metal Gear Solid V: Ground Zeroes", saga: "Metal Gear", group: "metal-gear" },
-      { title: "Metal Gear Solid V: The Phantom Pain", saga: "Metal Gear", group: "metal-gear" },
-      { title: "Metal Gear Solid: Portable Ops", saga: "Metal Gear", group: "metal-gear" },
-      { title: "LEGO Dimensions", saga: "LEGO", group: "outras" },
-      { title: "Assassin's Creed II", saga: "Assassin's Creed", group: "outras" },
-      { title: "Assassin's Creed Brotherhood", saga: "Assassin's Creed", group: "outras" },
-      { title: "Assassin's Creed Revelations", saga: "Assassin's Creed", group: "outras" },
-      { title: "GTA San Andreas", saga: "Grand Theft Auto", group: "outras" },
-      { title: "GTA V", saga: "Grand Theft Auto", group: "outras" },
-      { title: "God of War", saga: "God of War", group: "outras" },
-      { title: "God of War II", saga: "God of War", group: "outras" },
-      { title: "God of War III", saga: "God of War", group: "outras" },
-      { title: "Driver", saga: "Driver", group: "outras" },
-      { title: "Tony Hawk's", saga: "Tony Hawk's", group: "outras" },
-      { title: "Dragon Ball GT: Final Bout", saga: "Dragon Ball", group: "outras" }
-    ];
-
-    const gridEl = document.getElementById("games-grid");
-    const countEl = document.getElementById("games-count");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-
-    function renderGames(filter) {
-      const filtered = filter === "all"
-        ? GAMES
-        : GAMES.filter(item => item.group === filter);
-
-      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "entrada" : "entradas"} na coleção de jogos zerados`;
-
-      gridEl.innerHTML = filtered.map(game => `
-        <article class="game-card">
-          <div>
-            <div class="game-saga">${game.saga}</div>
-            <div class="game-title">${game.title}</div>
-          </div>
-          <div class="game-status">${CHECK} ZERADO</div>
-        </article>
-      `).join("");
-    }
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderGames(btn.dataset.filter);
-      });
-    });
-
-    renderGames("all");
 
     const copyBtn = document.getElementById("copy-email-btn");
     const feedbackEl = document.getElementById("copy-feedback");

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games &mdash; Gabriel Costa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F5F2EB;
+      --bg-surface: #FFFFFF;
+      --bg-dark: #16141F;
+      --bg-dark-card: #211E2D;
+      --ink-primary: #17161A;
+      --ink-secondary: #5A5766;
+      --ink-on-dark: #F5F2EB;
+      --ink-on-dark-muted: #B8B3C8;
+      --accent: #6D28D9;
+      --accent-hover: #5B21B6;
+      --border-light: #DFDBD0;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 242, 235, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    main {
+      padding: 48px 0 24px;
+    }
+
+    .games-wrapper {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 52px 40px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      color: #C4B5FD;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink-on-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      border-color: #C4B5FD;
+    }
+
+    h1.page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .page-desc {
+      color: var(--ink-on-dark-muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: transparent;
+      color: var(--ink-on-dark-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .games-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 24px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .game-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 122px;
+    }
+
+    .game-saga {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-on-dark-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .game-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .game-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #A7F3D0;
+    }
+
+    .psp-note {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .psp-note h2 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .psp-note p {
+      color: var(--ink-on-dark-muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 24px 0 36px;
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .games-wrapper {
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">GABRIEL COSTA <span>/</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="index.html#historia">Minha história</a>
+        <a href="index.html#experiencia">Experiência</a>
+        <a href="index.html#projetos">Projetos</a>
+        <a href="games.html" class="active">Games</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="games-wrapper" aria-label="Jogos zerados">
+        <div class="top-bar">
+          <div class="section-kicker">Games &middot; Espaço pessoal</div>
+          <a href="index.html" class="back-link">&larr; Voltar ao portfólio</a>
+        </div>
+
+        <h1 class="page-title">Créditos finais.<br />Memórias que ficam.</h1>
+        <p class="page-desc">
+          Página separada dedicada à minha história com videogames e aos jogos que já zerei
+          ao longo dos anos, conectada ao portfólio principal.
+        </p>
+
+        <div class="filter-row" role="tablist" aria-label="Filtrar jogos zerados">
+          <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="metal-gear">Metal Gear</button>
+          <button type="button" class="filter-btn" data-filter="outras">Outras aventuras</button>
+        </div>
+
+        <div class="games-count" id="games-count">20 entradas na coleção de jogos zerados</div>
+
+        <div class="games-grid" id="games-grid"></div>
+
+        <div class="psp-note">
+          <div class="game-saga" style="color: #FBBF24;">Parte da minha história</div>
+          <h2>E o PSP? Ainda está por aqui.</h2>
+          <p>
+            Portáteis, consoles e saves antigos fazem parte do repertório pessoal que ajudou a
+            construir minha paciência para resolver problemas passo a passo.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>&copy; 2026 Gabriel Costa</span>
+      <span>Sistemas, dados, desenvolvimento e histórias que ficam.</span>
+      <a href="index.html">Voltar ao início &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    const CHECK = "\u2713";
+
+    const GAMES = [
+      { title: "Metal Gear Solid", saga: "Metal Gear", group: "metal-gear" },
+      { title: "Metal Gear Solid 2", saga: "Metal Gear", group: "metal-gear" },
+      { title: "Metal Gear Solid 3", saga: "Metal Gear", group: "metal-gear" },
+      { title: "Metal Gear Solid 4", saga: "Metal Gear", group: "metal-gear" },
+      { title: "Metal Gear Solid: Peace Walker", saga: "Metal Gear", group: "metal-gear" },
+      { title: "Metal Gear Solid V: Ground Zeroes", saga: "Metal Gear", group: "metal-gear" },
+      { title: "Metal Gear Solid V: The Phantom Pain", saga: "Metal Gear", group: "metal-gear" },
+      { title: "Metal Gear Solid: Portable Ops", saga: "Metal Gear", group: "metal-gear" },
+      { title: "LEGO Dimensions", saga: "LEGO", group: "outras" },
+      { title: "Assassin's Creed II", saga: "Assassin's Creed", group: "outras" },
+      { title: "Assassin's Creed Brotherhood", saga: "Assassin's Creed", group: "outras" },
+      { title: "Assassin's Creed Revelations", saga: "Assassin's Creed", group: "outras" },
+      { title: "GTA San Andreas", saga: "Grand Theft Auto", group: "outras" },
+      { title: "GTA V", saga: "Grand Theft Auto", group: "outras" },
+      { title: "God of War", saga: "God of War", group: "outras" },
+      { title: "God of War II", saga: "God of War", group: "outras" },
+      { title: "God of War III", saga: "God of War", group: "outras" },
+      { title: "Driver", saga: "Driver", group: "outras" },
+      { title: "Tony Hawk's", saga: "Tony Hawk's", group: "outras" },
+      { title: "Dragon Ball GT: Final Bout", saga: "Dragon Ball", group: "outras" }
+    ];
+
+    const gridEl = document.getElementById("games-grid");
+    const countEl = document.getElementById("games-count");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderGames(filter) {
+      const filtered = filter === "all"
+        ? GAMES
+        : GAMES.filter(item => item.group === filter);
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "entrada" : "entradas"} na coleção de jogos zerados`;
+
+      gridEl.innerHTML = filtered.map(game => `
+        <article class="game-card">
+          <div>
+            <div class="game-saga">${game.saga}</div>
+            <div class="game-title">${game.title}</div>
+          </div>
+          <div class="game-status">${CHECK} ZERADO</div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGames(btn.dataset.filter);
+      });
+    });
+
+    renderGames("all");
+  </script>
+</body>
+</html>
